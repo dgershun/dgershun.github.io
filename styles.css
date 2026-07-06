@@ -326,6 +326,11 @@ ul {
     }
 }
 
+.certificates,
+.certificates.certificates_mobile {
+    display: none;
+}
+
 /* base */
 
 .base {
