@@ -15,12 +15,6 @@ body {
     max-height: 999999px;
 }
 
-@media print {
-    html {
-      font-size: 18px;
-    }
-}
-
 ul {
     margin: 0;
     padding: 0;
@@ -37,6 +31,7 @@ ul {
     font-size: var(--desktop-font-size);
     margin: auto;
     max-width: 1366px;
+    width: 100%;
 }
 
 @media (max-width: 1023px) {
@@ -145,13 +140,21 @@ ul {
     .position {
         padding: 0 4px;
         transform: translateX(-50%) translateY(-8px);
-        top: 138px;
+        top: 104px;
+    }
+
+    .line_up {
+        top: 108px;
     }
 }
 
 @media (max-width: 599px) {
     .position {
-        top: 120px;
+        top: 86px;
+    }
+
+    .line_up {
+        top: 90px;
     }
 }
 
@@ -163,18 +166,32 @@ ul {
 
 .contacts.contacts_mobile {
     display: none;
-    padding-top: 72px;
+    padding-top: 64px;
 }
 
 @media (max-width: 1023px) {
     .contacts.contacts_mobile {
         display: flex;
     }
-}
 
-@media (max-width: 599px) {
-    .contacts.contacts_mobile {
-        padding-top: 52px;
+    .contacts.contacts_mobile.primary__section {
+        margin-bottom: 28px;
+    }
+
+    .contacts_mobile .subtitle {
+        display: none;
+    }
+
+    .contacts-mobile__list {
+        align-items: center;
+        display: grid;
+        grid-template-columns: minmax(300px, 1fr) minmax(170px, 0.75fr);
+        column-gap: 32px;
+        row-gap: 6px;
+        margin: 0 auto;
+        max-width: 700px;
+        transform: translateX(-48px);
+        width: 70%;
     }
 }
 
@@ -189,8 +206,25 @@ ul {
 
 .contacts_mobile .contacts__row {
     color: initial;
-    justify-content: flex-end;
+    justify-content: flex-start;
     flex-direction: row-reverse;
+    font-size: 0.95em;
+    line-height: 1.25;
+    min-width: 0;
+    width: auto;
+}
+
+.contacts_mobile .contacts__row:nth-child(odd) {
+    justify-self: start;
+}
+
+.contacts_mobile .contacts__row:nth-child(even) {
+    justify-self: end;
+}
+
+.contacts_mobile .contacts-value {
+    overflow-wrap: anywhere;
+    text-align: left;
 }
 
 .contacts__row_link:hover {
@@ -205,8 +239,37 @@ ul {
 }
 
 .contacts_mobile .contacts__icon {
-    margin-left: 0;
-    margin-right: 20px;
+    display: block;
+    flex-shrink: 0;
+    height: 16px;
+    margin: 0 7px 0 0;
+    width: 15px;
+}
+
+@media (max-width: 599px) {
+    .contacts-mobile__list {
+        grid-template-columns: 1fr;
+        gap: 5px 14px;
+        max-width: 320px;
+        transform: none;
+        width: 100%;
+    }
+
+    .contacts_mobile .contacts__row {
+        font-size: 0.82em;
+        justify-content: center;
+    }
+
+    .contacts_mobile .contacts__icon {
+        height: 14px;
+        margin-right: 5px;
+        width: 13px;
+    }
+
+    .skills__tag {
+        font-size: 0.9em;
+        padding: 3px 8px;
+    }
 }
 
 .contacts__row_link .contacts__icon {
@@ -260,6 +323,10 @@ ul {
     flex-wrap: wrap;
 }
 
+.skills.skills_mobile {
+    display: none;
+}
+
 .skills__tag {
     border: 1px solid #404040;
     color: #404040;
@@ -267,6 +334,23 @@ ul {
     padding: 4px 10px;
     margin-bottom: 10px;
     margin-right: 10px;
+}
+
+.skills_sidebar .skills__list {
+    justify-content: flex-end;
+}
+
+.skills_sidebar .skills__tag {
+    border-color: #bdbbba;
+    color: #bdbbba;
+    margin-left: 8px;
+    margin-right: 0;
+}
+
+@media (max-width: 1023px) {
+    .skills.skills_mobile {
+        display: block;
+    }
 }
 
 /* additional skills */
@@ -338,6 +422,7 @@ ul {
     padding: 0 20px 60px;
     flex-basis: 70%;
     margin: auto;
+    min-width: 0;
 }
 
 @media (max-width: 1023px) {
@@ -402,7 +487,9 @@ ul {
 
 @media (max-width: 1023px) {
     .head {
+        flex-direction: row;
         font-size: 2em;
+        gap: 0.35em;
     }
 }
 
@@ -573,4 +660,154 @@ ul {
     display: block;
     margin-bottom: 10px;
     font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+@media print {
+    @page {
+        margin: 10mm;
+    }
+
+    html {
+        font-size: 16px;
+    }
+
+    body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .container {
+        font-size: 1rem;
+        max-width: none;
+        width: 100%;
+    }
+
+    .sidebar {
+        padding: 16px 22px 36px;
+    }
+
+    .sidebar__section {
+        margin-top: 60px;
+    }
+
+    .base {
+        padding: 0 16px 0;
+    }
+
+    .head {
+        flex-direction: row;
+        font-size: 2.65em;
+        gap: 0.35em;
+        padding: 14px 0 18px;
+    }
+
+    .position {
+        font-size: 1.15em;
+        letter-spacing: 1.5px;
+        top: 94px;
+    }
+
+    .line_up {
+        top: 94px;
+    }
+
+    .contacts.contacts_mobile {
+        padding-top: 42px;
+    }
+
+    .contacts.contacts_mobile.primary__section {
+        margin-bottom: 22px;
+    }
+
+    .contacts-mobile__list {
+        grid-template-columns: minmax(300px, 1fr) minmax(170px, 0.75fr);
+        max-width: 700px;
+        transform: translateX(-48px);
+        width: 70%;
+    }
+
+    .profile {
+        line-height: 1.4;
+        padding-top: 12px;
+    }
+
+    .profile__profile-description {
+        line-height: 1.4;
+    }
+
+    .profile__profile-description p {
+        margin-top: 0;
+        margin-bottom: 0.75em;
+    }
+
+    .profile-title {
+        margin-bottom: 0;
+    }
+
+    .primary__section:not(:last-child) {
+        margin-bottom: 40px;
+    }
+
+    .experience__section:not(:last-child) {
+        margin-bottom: 34px;
+    }
+
+    .subtitle {
+        break-after: avoid;
+        font-size: 1.12em;
+        letter-spacing: 2px;
+        padding-bottom: 8px;
+    }
+
+    .contacts__row,
+    .additional-skills__row {
+        line-height: 1.55;
+    }
+
+    .skills__tag {
+        padding: 3px 8px;
+        margin-right: 7px;
+        margin-bottom: 7px;
+    }
+
+    .skills__list,
+    .additional-skills__list {
+        break-inside: avoid;
+    }
+
+    .job__time,
+    .job__position,
+    .job__row {
+        break-after: avoid;
+    }
+
+    .job__position {
+        margin-bottom: 6px;
+    }
+
+    .job__link {
+        padding-top: 2px;
+        opacity: 0.8;
+    }
+
+    .job__description {
+        margin-top: 7px;
+        margin-bottom: 7px;
+    }
+
+    .job__description-item,
+    .job__key-technologies-subtitle,
+    .job__key-technologies-list {
+        line-height: 1.38;
+    }
+
+    .job__description-item,
+    .job__key-technologies {
+        break-inside: avoid;
+    }
+
+    .job__description-item {
+        padding: 1px 0;
+    }
 }
