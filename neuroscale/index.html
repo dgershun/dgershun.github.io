@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Dmitrii Gershun">
+  <meta name="description" content="Selected engineering work for Neuroscale AI. Explore Adastra, a job matching prototype for candidates, and my work on agent workflows, data pipelines and real-time products.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23393a3a' width='32' height='32' rx='6'/%3E%3Cpath fill='%23edc57f' d='M18 3 19 13 29 18 19 19 14 29 13 19 3 14 13 13Z'/%3E%3C/svg%3E">
+  <title>Dmitrii Gershun | Engineering portfolio for Neuroscale AI</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #262727;
+      --muted: #5a6062;
+      --rule: #dbdcd8;
+      --charcoal: #393a3a;
+      --gold: #b38231;
+      --light-gold: #edc57f;
+      --navy: #152e46;
+      --text: Calibri, Candara, "Segoe UI", Optima, Arial, sans-serif;
+      font: 17px/1.48 var(--text);
+      background: #efefed;
+      color: var(--ink);
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, h3, p, dl, dd, ul, fieldset, blockquote { margin: 0 }
+    a { color: inherit; text-underline-offset: .21em }
+    a:hover { text-decoration: underline }
+    :focus-visible { outline: 3px solid #2a70c6; outline-offset: 4px }
+    .symbol { width: 1.05em; height: 1.05em; flex: none; vertical-align: -.14em }
+    .label { font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; line-height: 1.4 }
+    .sheet { max-width: 1366px; margin: auto; display: grid; grid-template-columns: clamp(286px, 26vw, 342px) minmax(0, 1fr); background: white }
+    .rail { color: #efefec; background: var(--charcoal); text-align: right; min-width: 0 }
+    .rail :focus-visible { outline-color: var(--light-gold) }
+    .rail .label { color: var(--light-gold) }
+    .rail-body { display: flex; flex-direction: column; min-height: min(100svh, 1030px); padding: 45px clamp(26px, 3.1vw, 46px) 36px 21px }
+    .for h2 { margin-top: 8px; font-size: 1.75rem; letter-spacing: -.025em; line-height: 1.15; font-weight: 500; color: white }
+    .for p:last-child { font-size: .94rem; margin-top: 6px; color: #d8d8d5 }
+    .index { margin: clamp(40px, 8vh, 92px) 0 44px }
+    .index .label { margin-bottom: 20px }
+    .index ol { list-style: none; padding: 0; margin: 0 }
+    .index li + li { margin-top: 13px }
+    .index a { display: block; border-right: 2px solid #686a6a; padding: 4px 17px 5px 0; text-decoration: none }
+    .index b { color: #fff; font-size: 1.08rem; line-height: 1.25; font-weight: 500 }
+    .index span { display: block; line-height: 1.4; font-size: .89rem; color: #cececa; margin-top: 1px }
+    .index a:hover, .index a[aria-current] { border-color: var(--light-gold) }
+    .index a:hover b, .index a[aria-current] b { color: var(--light-gold) }
+    .contact { display: flex; flex-direction: column; align-items: flex-end; gap: 11px; margin-top: auto; font-size: .91rem }
+    .contact a, .contact p { display: inline-flex; align-items: center; gap: 12px; text-decoration: none }
+    .contact a:hover, .contact .symbol { color: var(--light-gold) }
+    .contact p { color: #d3d4d1 }
+    .contact .cv { margin-bottom: 8px; padding: 8px 15px; border-radius: 3px; border: 1px solid #caac76; color: #ffe1a9 }
+    .contact .cv:hover { background: #50493d }
+    main { min-width: 0; padding: 0 clamp(32px, 5.2vw, 80px) 30px }
+    .intro { padding-top: 36px; text-align: center }
+    h1 { font-size: clamp(2.2rem, 4.1vw, 3.3rem); line-height: 1.12; font-weight: 400; letter-spacing: .034em; text-transform: uppercase }
+    h1 span { color: var(--gold) }
+    .role { display: flex; align-items: center; gap: 20px; margin: 12px 0 24px; font-size: 1.12rem; letter-spacing: .09em }
+    .role::before, .role::after { content: ""; flex: 1; height: 2px; background: #be913d }
+    .lede { font-size: 1.16rem; line-height: 1.48; letter-spacing: -.005em; text-align: left; max-width: 74ch; text-wrap: pretty }
+    .lede strong { display: block; font-weight: 600 }
+    section { scroll-margin: 24px }
+    .showcase { margin: 28px 0 35px; overflow: hidden; background: white; border-radius: 10px; border: 1px solid #cdd6dc; color: #192e40; box-shadow: 0 5px 19px #1234560a }
+    .sky { isolation: isolate; padding: 23px 29px 24px; background: linear-gradient(108deg,#162e45 18%,#183957 78%,#102a43); position: relative; overflow: hidden; color: white }
+    .sky svg { height: 100%; width: 58%; position: absolute; right: min(0px, 20% - 144px); top: 0; z-index: -1; mask-image: linear-gradient(to right, transparent, black 37%) }
+    .sky h2 { font: 400 2.38rem/1.15 Georgia,serif; letter-spacing: -.043em; margin: 0 0 5px }
+    .sky p { font-size: .93rem; color: #deebf4; line-height: 1.35 }
+    .sky p span { margin: 0 .35em; color: #dcb979 }
+    .sky p small { font-size: inherit }
+    .demo { --inset: clamp(19px, 2.1vw, 29px); padding: 20px var(--inset) 22px; font-size: .95rem }
+    .demo-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px }
+    .demo-head p { color: #506579; font-size: .86rem }
+    .demo-head p strong { color: #192e40; font-weight: 650; margin-right: .33rem; font-size: .98rem }
+    .switch { display: flex; padding: 3px; gap: 2px; border: 1px solid #d9e0e5; background: #eff2f5; border-radius: 7px; flex-shrink: 0 }
+    .switch label { text-align: center; position: relative; cursor: pointer; flex: 1 0 auto }
+    .switch span { display: block; border-radius: 4px; padding: 6px 12px; color: #435871; font-size: .84rem; line-height: 1.4; font-weight: 600 }
+    .switch label:hover span { background: #e1e9f0; color: #183b5d }
+    .switch input, .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap }
+    .switch input:checked + span { background: #244761; color: white; box-shadow: 0 1px 3px #142e4512 }
+    .switch input:focus-visible + span { outline: 3px solid #5086cb; outline-offset: 2px }
+    .sample { display: grid; grid-template-columns: 1.45fr 1fr; border-top: 1px solid #dce3e9; padding-top: 18px; gap: 22px; align-items: stretch }
+    .evidence { display: grid; align-content: start; gap: 13px; line-height: 1.38 }
+    .evidence dt { color: #53677b; font-size: .77rem; margin-bottom: 3px; font-weight: 600 }
+    .evidence dd { text-wrap: pretty }
+    .evidence .note { padding-left: 12px; border-left: 3px solid #508568 }
+    .evidence .note dt { color: #266548 }
+    .result { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; background: #fbf6e9; padding: 17px 19px; border-radius: 6px; color: #634919 }
+    .result h3 { font-size: 1rem; line-height: 1.3; display: flex; align-items: center; gap: .42em; margin-bottom: 7px }
+    .result p { font-size: .91rem; line-height: 1.42; color: #594c35; text-wrap: pretty }
+    .result .symbol { width: 1.1em; height: 1.1em }
+    .result .after, .note { display: none }
+    .demo:has(#revised:checked) .note, .demo:has(#revised:checked) .after { display: block }
+    .demo:has(#revised:checked) .before { display: none }
+    .demo:has(#revised:checked) .result { color: #1e6348; background: #eaf5ed }
+    .demo:has(#revised:checked) .result p { color: #294f41 }
+    .case-note { font-size: 1.04rem; line-height: 1.55; text-wrap: pretty }
+    .case-note p + p { margin-top: 13px }
+    .case-note b { font-weight: 650 }
+    .work { margin: 46px 0 26px; font-size: 1.01rem; text-transform: uppercase; letter-spacing: .17em; text-align: center; line-height: 1.5; font-weight: 500 }
+    .work span { border-bottom: 3px solid #be913d; padding: 0 .24em .38em }
+    .project { display: grid; grid-template-columns: 23% 1fr; gap: 27px; padding: 28px 0 }
+    .project + .project { border-top: 1px solid var(--rule) }
+    .project h3 { font-size: 1.44rem; letter-spacing: -.015em; line-height: 1.15; font-weight: 600 }
+    .project header p { font-size: .9rem; color: var(--muted); margin-top: 5px }
+    .project .position { font-weight: 600; font-size: 1.02rem; line-height: 1.4; color: var(--ink) }
+    .project h3 + p { color: var(--muted) }
+    .detail h4 { font-size: 1.15rem; line-height: 1.28; margin: 0 0 9px; font-weight: 600; letter-spacing: -.01em }
+    .detail p { text-wrap: pretty }
+    .detail .stack, .case-note .stack { margin-top: 12px; font-size: .86rem; color: var(--muted) }
+    .stack span { color: var(--ink); font-weight: 600; margin-right: .27em }
+    .project:target h3 { color: #855b14 }
+    .project:target header { border-left: 2px solid var(--gold); padding-left: 12px }
+    footer { border-top: 2px solid var(--gold); margin-top: 10px; padding-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap }
+    footer a, .mobile-cv { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; font-weight: 600 }
+    footer a:hover { color: #875c14 }
+    .mobile-cv { display: none }
+    @media (min-width: 941px) and (min-height: 760px) {
+      .rail-body { position: sticky; top: 0 }
+    }
+    @media (min-width: 941px) and (max-height: 830px) {
+      .rail-body { padding-top: 32px; padding-bottom: 28px }
+      .index { margin: 35px 0 30px }
+      .index li + li { margin-top: 7px }
+    }
+    @media (max-width: 940px) {
+      .sheet { display: block }
+      .rail { text-align: left }
+      .rail-body { min-height: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 17px 6vw; column-gap: 15px }
+      .for .label { display: block; font-size: .66rem; margin-bottom: 3px }
+      .for h2, .for p:last-child { display: inline; font-size: .98rem }
+      .for p:last-child::before { content: "  /  "; color: var(--light-gold); white-space: pre }
+      .mobile-cv { display: inline-flex; font-size: .93rem; color: #f6d39a; white-space: nowrap }
+      .contact { display: none }
+      .index { display: none }
+      main { padding: 0 6vw 32px }
+      h1 { font-size: clamp(2.12rem, 6.3vw, 3.2rem) }
+      .intro { padding-top: 32px }
+      .role { margin: 11px 0 23px }
+      .project { grid-template-columns: 24% 1fr }
+    }
+    @media (max-width: 660px) {
+      :root { font-size: 16px }
+      .rail-body { padding: 14px 5.2vw }
+      .for p:last-child { margin: 0; display: block; font-size: .86rem; color: #dadad7 }
+      .for p:last-child::before { content: none }
+      .for .label { display: inline; font-size: .7rem; letter-spacing: .08em; margin-right: .25em }
+      .for h2 { font-size: 1.07rem; white-space: nowrap }
+      main { padding-inline: 5.2vw }
+      .intro { padding-top: 25px }
+      h1 { font-size: clamp(1.52rem, 7.6vw, 2.5rem); letter-spacing: .018em }
+      .role { font-size: .9rem; margin: 9px 0 19px; gap: 10px; letter-spacing: .06em }
+      .role::before, .role::after { height: 1px }
+      .lede { font-size: 1.05rem; line-height: 1.42 }
+      .showcase { margin: 22px 0 }
+      .sky { padding: 18px 18px 19px }
+      .sky h2 { font-size: 2.05rem }
+      .sky svg { width: 68%; right: min(0px, 21% - 139px) }
+      .sky p { font-size: .83rem; max-width: 54% }
+      .sky p span { display: none }
+      .sky p small { display: block }
+      .demo { --inset: 16px; padding-block: 14px 16px; font-size: .97rem }
+      .demo-head { gap: 10px; margin-bottom: 13px }
+      .demo-head p { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 2px; flex-wrap: wrap }
+      .switch { width: 100% }
+      .switch span { font-size: .9rem; padding: 9px 5px }
+      .sample { grid-template-columns: 1fr; gap: 15px; padding-top: 0; border-top: 0 }
+      .evidence { gap: 10px }
+      .evidence dt { font-size: .8rem }
+      .result { padding: 13px 14px }
+      .result h3 { margin-bottom: 4px }
+      .case-note { font-size: 1rem }
+      .work { font-size: .94rem; margin: 36px 0 14px }
+      .project { display: block; padding: 24px 0 }
+      .project header { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 8px; margin-bottom: 14px }
+      .project h3 { font-size: 1.4rem }
+      .project .position { grid-area: 2 / 1 / auto / -1; font-size: .92rem; color: var(--muted); margin-top: 3px; font-weight: normal }
+      .detail h4 { font-size: 1.09rem }
+      .detail .stack, .case-note .stack { font-size: .88rem }
+      footer { font-size: .92rem; gap: 12px }
+    }
+    @media (max-width: 375px) {
+      .for .label { display: block }
+      footer { display: grid; grid-template-columns: auto auto; justify-content: space-between }
+      .sky p { max-width: 64% }
+      .sky svg { right: -82px; width: 76% }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth }
+    }
+    .print-only { display: none }
+    @media print {
+      .print-only { display: inline }
+      .screen { display: none }
+      .before h3::after { content: " · CV only"; font-size: .84rem; font-weight: normal }
+      .after h3::after { content: " · With note"; font-size: .84rem; font-weight: normal }
+      .demo-head p strong { display: inline }
+      @page { margin: 11mm; size: A4 }
+      :root { font-size: 10.5pt; color: #151515; background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+      .sheet, .rail-body { display: block; margin: 0; padding: 0; min-height: 0 }
+      .rail { background: white; color: var(--ink); text-align: center }
+      .index, .contact, .mobile-cv, .switch, .sky svg, footer .symbol { display: none }
+      .for .label, .for h2, .for p:last-child { font-size: 10pt; letter-spacing: .05em; display: inline; color: #4b4b4b; font-weight: 400; text-transform: none }
+      .for p:last-child::before { content: " / " }
+      main { padding: 0 }
+      .intro { padding-top: 8px }
+      h1 { font-size: 26pt }
+      .role { margin: 2px 0 11px; font-size: 1rem }
+      .lede, .case-note { font-size: 1rem; line-height: 1.38 }
+      .showcase { margin: 12px 0; box-shadow: none; border-radius: 4px }
+      .sky { padding: 7px 14px; display: flex; align-items: center; gap: 10px }
+      .sky h2 { font-size: 1.5rem; margin: 0 }
+      .demo { padding: 10px 14px }
+      .demo-head { margin-bottom: 7px }
+      .sample { padding-top: 8px; gap: 10px; grid-template-columns: 1.3fr 1fr }
+      .evidence { gap: 5px }
+      .evidence dt, .evidence dd { display: inline }
+      .evidence dt { margin-right: 4px }
+      .evidence .note, .demo .result .before, .demo .result .after { display: block !important }
+      .demo .result { background: #eff3f5 !important; color: var(--ink) !important; padding: 8px 10px }
+      .demo .result p { color: var(--ink) !important }
+      .result h3 { margin: 0; font-size: .95rem }
+      .result .after { margin-top: 6px }
+      .case-note p + p { margin-top: 6px }
+      .work { margin: 19px 0 11px; font-size: .92rem }
+      .project { padding: 9px 0; gap: 17px; grid-template-columns: 21% 1fr; break-inside: avoid; line-height: 1.33 }
+      .project h3 { font-size: 1.19rem }
+      .project .position { font-size: .91rem }
+      .detail h4 { margin-bottom: 3px; font-size: 1.01rem }
+      .detail .stack, .case-note .stack { margin-top: 5px }
+      footer { padding-top: 9px; margin-top: 4px; font-size: .9rem }
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+    <defs>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="letter" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.65" fill="none"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></g></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.7" fill="none"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></g></symbol>
+      <symbol id="partial" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 5.5a6.5 6.5 0 0 0 0 13Z" fill="currentColor"/></symbol>
+      <symbol id="tick" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="9.3"/><path d="m7.4 12.1 3 3.1 6.5-6.4"/></g></symbol>
+    </defs>
+  </svg>
+  <div class="sheet">
+    <aside class="rail">
+      <div class="rail-body">
+        <div class="for">
+          <p class="label">Portfolio for</p>
+          <h2>Neuroscale AI</h2>
+          <p>Founding Software Engineer</p>
+        </div>
+        <a class="mobile-cv" href="https://dgershun.github.io/">Full CV <svg class="symbol" aria-hidden="true"><use href="#out"/></svg></a>
+        <nav class="index" aria-label="Selected projects">
+          <p class="label">Selected work</p>
+          <ol>
+            <li><a href="#adastra" aria-current="location"><b>Adastra</b><span>Candidate matching</span></a></li>
+            <li><a href="#stabe"><b>Stabe</b><span>AI agent workflows</span></a></li>
+            <li><a href="#rice"><b>Rice</b><span>Data pipelines</span></a></li>
+            <li><a href="#arrival"><b>Arrival</b><span>Real-time applications</span></a></li>
+          </ol>
+        </nav>
+        <div class="contact">
+          <a class="cv" href="https://dgershun.github.io/">View full CV <svg class="symbol" aria-hidden="true"><use href="#out"/></svg></a>
+          <a href="mailto:dmitriy.gershun@gmail.com">dmitriy.gershun@gmail.com <svg class="symbol" aria-hidden="true"><use href="#letter"/></svg></a>
+          <a href="https://www.linkedin.com/in/gershun">LinkedIn <svg class="symbol" aria-hidden="true"><use href="#out"/></svg></a>
+          <a href="https://github.com/dgershun">GitHub <svg class="symbol" aria-hidden="true"><use href="#out"/></svg></a>
+          <p>Tbilisi, Georgia <svg class="symbol" aria-hidden="true"><use href="#pin"/></svg></p>
+        </div>
+      </div>
+    </aside>
+    <main>
+      <header class="intro">
+        <h1>Dmitrii <span>Gershun</span></h1>
+        <p class="role">Full Stack Software Engineer</p>
+        <p class="lede"><strong>How can a recruiter tell a missing skill from a missing detail on a CV?</strong> That’s what drew me to Arbi. I’ve been exploring the same question from the candidate’s side.</p>
+      </header>
+      <section id="adastra" aria-labelledby="adastra-title">
+        <div class="showcase">
+          <header class="sky">
+            <svg aria-hidden="true" viewBox="0 0 450 120" preserveAspectRatio="xMaxYMid slice">
+              <defs>
+                <pattern id="stars" width="119" height="87" patternUnits="userSpaceOnUse">
+                  <g fill="#e4f0ff">
+                    <circle cx="11" cy="13" r=".9" opacity=".62"/><circle cx="45" cy="64" r="1" opacity=".7"/>
+                    <circle cx="92" cy="42" r=".8" opacity=".42"/><circle cx="56" cy="27" r=".65"/>
+                    <circle cx="101" cy="81" r=".9" opacity=".55"/><circle cx="23" cy="51" r=".52"/>
+                    <circle cx="78" cy="9" r=".52"/><circle cx="84" cy="62" r=".5"/>
+                  </g>
+                </pattern>
+                <radialGradient id="starlight"><stop stop-color="#ebcd83" stop-opacity=".26"/><stop offset="1" stop-color="#cdad65" stop-opacity="0"/></radialGradient>
+                <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".38" stop-color="white"/></linearGradient>
+                <mask id="sky-mask"><rect width="450" height="120" fill="url(#fade)"/></mask>
+                <path id="star" d="M0 -17 3 -4 16 0 3 3 0 17 -3 3 -16 0 -3 -4Z"/>
+              </defs>
+              <g mask="url(#sky-mask)">
+                <rect width="450" height="120" fill="url(#stars)"/>
+                <g fill="none" stroke-width=".85" transform="translate(306 60)">
+                  <g stroke="#94b9d2" opacity=".46">
+                    <circle r="41"/><circle r="76"/><circle r="112"/><circle r="154"/>
+                    <path d="M-278 0H148M0-80V80M-105-45 108 46" stroke-dasharray="3 5" opacity=".57"/>
+                    <circle r="60" stroke-dasharray=".8 6" stroke-width="3"/>
+                  </g>
+                  <ellipse rx="206" ry="39" transform="rotate(-17)" stroke="#dce4db" opacity=".84"/>
+                  <ellipse rx="170" ry="20" transform="rotate(-17)" stroke="#87afcc" opacity=".55"/>
+                </g>
+                <circle cx="306" cy="60" r="50" fill="url(#starlight)"/>
+                <use href="#star" fill="#ffdf9c" transform="translate(306 60) rotate(11) scale(1.18)"/>
+                <use href="#star" fill="#fff4cd" transform="translate(306 60) rotate(11) scale(.66)"/>
+                <use href="#star" fill="#cddfff" transform="translate(331 39) scale(.42)"/>
+                <use href="#star" fill="#ddeeff" transform="translate(155 33) scale(.31)"/>
+                <g fill="#f3cd81"><circle cx="194" cy="60" r="3"/><circle cx="411" cy="99" r="2"/></g>
+                <g fill="#acc8fb"><circle cx="380" cy="43" r="3.6"/><circle cx="285" cy="95" r="2.1"/></g>
+              </g>
+            </svg>
+            <h2 id="adastra-title">Adastra</h2>
+            <p>Candidate matching <span>·</span> <small>Personal prototype</small></p>
+          </header>
+          <div class="demo">
+            <div class="demo-head">
+              <p><strong><span class="screen">Try a correction</span><span class="print-only">How the match changes</span></strong> Fictional example</p>
+              <fieldset class="switch">
+                <legend class="sr-only">Which evidence should the match use?</legend>
+                <label><input type="radio" name="revision" id="original" checked><span>CV only</span></label>
+                <label><input type="radio" name="revision" id="revised"><span>With candidate note</span></label>
+              </fieldset>
+            </div>
+            <div class="sample">
+              <dl class="evidence">
+                <div><dt>Job requirement</dt><dd>Build live dashboards using WebSockets.</dd></div>
+                <div><dt>CV excerpt</dt><dd>“I built a React dashboard for warehouse teams.”</dd></div>
+                <div class="note"><dt>Candidate note</dt><dd>“I streamed stock updates over WebSockets and handled reconnects.”</dd></div>
+              </dl>
+              <div class="result" aria-live="polite" aria-atomic="true">
+                <div class="before">
+                  <h3><svg class="symbol" aria-hidden="true"><use href="#partial"/></svg>Partly shown</h3>
+                  <p>The CV confirms the dashboard work. How did updates reach the browser?</p>
+                </div>
+                <div class="after">
+                  <h3><svg class="symbol" aria-hidden="true"><use href="#tick"/></svg>Demonstrated</h3>
+                  <p>The candidate confirms that WebSockets delivered live updates to the dashboard.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="case-note">
+          <p>When I tested Adastra on my own CV, it couldn’t tell which React patterns I’d used over the years. I wanted to fill in the missing detail once, without rewriting my CV for every role.</p>
+          <p>I built Adastra to extract the job criteria first and hold them fixed across revisions. It checks every quote against its source, keeps candidate notes separate from the CV and reuses them in future matches. You can always see what changed.</p>
+          <p><b>In Arbi, I’d turn the most important unanswered question into an interview prompt.</b> A recruiter could see what triggered it, ask the candidate and update the match with the answer.</p>
+          <p class="stack"><span>Built with</span> Python, SQLite, JavaScript and the Codex CLI</p>
+        </div>
+      </section>
+
+      <h2 class="work"><span>12 years in software</span></h2>
+      <section id="stabe" class="project" aria-labelledby="stabe-title">
+        <header>
+          <h3 id="stabe-title">Stabe</h3>
+          <p class="position">Senior Software Engineer</p>
+          <p>2025 – present</p>
+        </header>
+        <div class="detail">
+          <h4>Keeping engineers in control of AI agents</h4>
+          <p>I designed a platform where engineers guide agents from specification through implementation. I built the interface, MCP integrations and cloud runtime. The runtime isolates each task and saves workspace state and execution history in MongoDB and Amazon S3.</p>
+          <p class="stack"><span>Stack</span> TypeScript, React, Node.js, OpenAPI, Playwright</p>
+        </div>
+      </section>
+      <section id="rice" class="project" aria-labelledby="rice-title">
+        <header>
+          <h3 id="rice-title">Rice</h3>
+          <p class="position">Founding Engineer</p>
+          <p>2023 – 2025</p>
+        </header>
+        <div class="detail">
+          <h4>Finding price gaps across millions of products</h4>
+          <p>I designed pipelines that processed API data for tens of millions of Amazon products. I built the infrastructure to ingest and store terabytes of data and designed LLM tools to help merchants spot price gaps and track competitors.</p>
+          <p class="stack"><span>Stack</span> TypeScript, Next.js, NestJS, Python, AWS Glue, Parquet, Dagster</p>
+        </div>
+      </section>
+      <section id="arrival" class="project" aria-labelledby="arrival-title">
+        <header>
+          <h3 id="arrival-title">Arrival</h3>
+          <p class="position">Senior Software Engineer, then Technical Lead</p>
+          <p>2019 – 2023</p>
+        </header>
+        <div class="detail">
+          <h4>Keeping 3,000 screens in sync</h4>
+          <p>I built a presentation platform that broadcast slides to 3,000 concurrent WebSocket clients with about 300&nbsp;ms of latency. On the Elements website, I moved rendering to the server and cut Largest Contentful Paint from 2.1&nbsp;s to 0.9&nbsp;s.</p>
+          <p class="stack"><span>Stack</span> TypeScript, React, Next.js, Node.js, AWS, GitLab CI/CD</p>
+        </div>
+      </section>
+      <footer aria-label="Contact and profile links">
+        <a href="mailto:dmitriy.gershun@gmail.com"><span class="screen">Email me</span><span class="print-only">dmitriy.gershun@gmail.com</span> <svg class="symbol" aria-hidden="true"><use href="#letter"/></svg></a>
+        <a href="https://www.linkedin.com/in/gershun">LinkedIn <svg class="symbol" aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="https://github.com/dgershun">GitHub <svg class="symbol" aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="https://dgershun.github.io/"><span class="screen">Full CV</span><span class="print-only">dgershun.github.io</span> <svg class="symbol" aria-hidden="true"><use href="#out"/></svg></a>
+      </footer>
+    </main>
+  </div>
+  <script>
+    // The case study itself works without JavaScript.
+    const links = [...document.querySelectorAll('.index a')];
+    const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+    function highlightProject() {
+      const threshold = window.innerHeight * .34;
+      const nearEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const target = sections.findIndex(section => '#' + section.id === location.hash);
+      let current = 0;
+      sections.forEach((section, i) => {
+        if (section.getBoundingClientRect().top <= threshold) current = i;
+      });
+      if (nearEnd) current = target >= 0 && sections[target].getBoundingClientRect().top >= -2 ? target : sections.length - 1;
+      links.forEach((link, i) => {
+        if (i === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('hashchange', highlightProject);
+    window.addEventListener('scroll', highlightProject, {passive: true});
+    window.addEventListener('resize', highlightProject);
+    document.querySelector('.switch').addEventListener('change', highlightProject);
+    highlightProject();
+  </script>
+</body>
+</html>
